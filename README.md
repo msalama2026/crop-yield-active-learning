@@ -1,4 +1,4 @@
-# Multimodal Foundation Models for Climate-Resilient Crop Yield Prediction and Water Stress Mitigation (Reference Implementation)
+# Multimodal Foundation Models for Climate-Resilient Crop Yield Prediction and Water Stress Mitigation
 
 > **Provenance Notice:** This repository is a **reconstructed reference PyTorch implementation** of the model architecture, equations (1)–(7), and active-learning / pseudo-labeling algorithm described in the manuscript. It does **not** include original raw satellite/climate datasets, original trained model checkpoints, original training logs, or pre-computed benchmark result tables. To obtain empirical results, users must download real Sentinel-2 and ERA5-Land data and run `run_benchmark.py --mode train` with ground-truth yield and water-stress labels.
 
