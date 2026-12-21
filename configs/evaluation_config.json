@@ -1,0 +1,79 @@
+{
+  "_notice": "Reference configuration reconstructed from the methodology described in 'Multimodal Foundation Models for Climate-Resilient Crop Yield Prediction and Water Stress Mitigation'. Hyperparameters not specified verbatim in the manuscript are configurable defaults and NOT recovered original training logs.",
+  "data": {
+    "sentinel2_bands": [
+      "Red",
+      "Green",
+      "Blue",
+      "RE1",
+      "RE2",
+      "RE3",
+      "NIR",
+      "SWIR1",
+      "SWIR2"
+    ],
+    "num_spectral_bands": 9,
+    "image_size": 224,
+    "patch_size": 16,
+    "era5_variables": [
+      "surface_temperature",
+      "precipitation_flux",
+      "solar_radiation",
+      "vpd"
+    ],
+    "num_climate_vars": 4,
+    "temporal_steps": 30,
+    "data_dir": "data/",
+    "expected_manifest": "data/manifest.csv",
+    "water_stress_classes": [
+      "Low Stress",
+      "Moderate Stress",
+      "Severe Stress",
+      "Extreme Drought"
+    ]
+  },
+  "model": {
+    "backbone_note": "ViT-B/16 architecture matching Prithvi-100M style interface; supply real pretrained checkpoint path via --pretrained-ckpt if available.",
+    "spatial_embed_dim": 768,
+    "spatial_depth": 12,
+    "spatial_heads": 12,
+    "temporal_embed_dim": 768,
+    "temporal_depth": 4,
+    "temporal_heads": 8,
+    "fusion_heads": 8,
+    "dropout": 0.1,
+    "num_classes": 4,
+    "num_regression_outputs": 1
+  },
+  "optimization": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "weight_decay": 1e-05,
+    "lambda_reg": 1.0,
+    "batch_size": 16,
+    "epochs_per_cycle": 5,
+    "random_seed": 42
+  },
+  "active_learning": {
+    "query_strategy": "entropy",
+    "available_strategies": [
+      "random",
+      "least_confidence",
+      "margin",
+      "entropy"
+    ],
+    "initial_labeled_fraction": 0.09,
+    "query_batch_fraction": 0.09,
+    "total_iterations": 10,
+    "use_pseudo_labeling": true,
+    "delta_max": 0.8,
+    "delta_min": 0.15,
+    "gamma": 1.5,
+    "mc_dropout_passes": 5,
+    "tau_reg": 0.05
+  },
+  "external_data_sources": {
+    "sentinel2": "https://dataspace.copernicus.eu/",
+    "era5_land": "https://cds.climate.copernicus.eu/"
+  }
+}
